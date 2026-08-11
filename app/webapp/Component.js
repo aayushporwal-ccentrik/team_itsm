@@ -82,10 +82,12 @@ sap.ui.define([
           isConsultant: !!oCtx.getProperty("isConsultant"),
           isSupport: !!(oCtx.getProperty("isServiceGroup") || oCtx.getProperty("isAdmin"))
         };
-      }).catch(function () {
+      }).catch(function (oError) {
         // Best-effort: if identity can't be resolved, fall back to the
         // least-privileged (End User) experience rather than blocking the
         // app entirely or over-granting access.
+        // eslint-disable-next-line no-console
+        console.error("currentUser() failed, falling back to End User persona:", oError);
         return { isConsultant: false, isSupport: false };
       });
     },
